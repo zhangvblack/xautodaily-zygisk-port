@@ -300,7 +300,7 @@ void JNICALL native_hook_method(JNIEnv *env, jclass, jobject member, jclass, jin
     // argument is a java.lang.reflect.Executable and reads the callback's name and declaring
     // class from it to generate the hooker. A method ID is a different C++ type and would not
     // satisfy that check, so reflect the method ID into the Method object LSPlant expects.
-    jobject callback_method = env->ToReflectedMethod(env, callback, JNI_FALSE);
+    jobject callback_method = env->ToReflectedMethod(hooker_class, callback, JNI_FALSE);
     if (callback_method == nullptr) {
         throw_java(env, "java/lang/IllegalStateException", "Cannot reflect the LSPlant callback method");
         return;
