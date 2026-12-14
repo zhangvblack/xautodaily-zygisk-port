@@ -12,6 +12,7 @@ add_subdirectory(../../../../dexkit/DexKit/Core dexkit_static)
 # provided as a pinned Prefab AAR (org.lsposed.lsplant:lsplant-standalone:6.4).
 set(DOBBY_BUILD_EXAMPLE OFF CACHE BOOL "" FORCE)
 set(DOBBY_BUILD_TEST OFF CACHE BOOL "" FORCE)
+set(DOBBY_GENERATE_OFFLINE ON)
 add_subdirectory(../../../../zygisk/third_party/Dobby dobby_build)
 # Dobby sets a directory-wide C++17 default; restore the upstream app standard for xa_native.
 set(CMAKE_CXX_STANDARD 23)
